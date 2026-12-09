@@ -104,13 +104,10 @@ is built and tested by the repository's release workflow.
 ## Circuit model and sources
 
 - **82E242 filters and EQ.** The model follows the Rev. 4 card values with its stated trim choices.
-  The filter note documents the HPF/LPF transcription and the unresolved C43 68 nF versus 6.8 nF
-  marking. The model uses 6.8 nF, supported by the earlier 82E02 topology and resulting response.
-  See [the EQ note](docs/research/ssl-eq.md), [filter note](docs/research/82e242-filters.md), and
-  [schematic reference](docs/reference/schematic.md).
+  The drawing's C43 marking is ambiguous (68 nF or 6.8 nF). The model uses 6.8 nF, supported by the earlier 82E02 topology and resulting response.
 - **82E10 dynamics.** The issue-15 service drawing supplies the detector, VCA path, control
   networks, timing, stereo link and metering behavior. The AD536J and DBX 2151 are data-sheet
-  macromodels because the drawing treats them as IC blocks. See [the dynamics note](docs/research/82e10-dynamics.md).
+  macromodels because the drawing treats them as IC blocks.
 - **Engine.** The 82E242 netlist (every resistor, capacitor, pot and switch on the drawing except the
   items listed in the notes) is solved with the trapezoidal rule and pre-warped capacitors. For fixed
   knobs and op-amps below their limit that card is a linear time-invariant system, so on each
@@ -168,7 +165,6 @@ moving, oversized blocks, and during an oversampling change.
 | `Source/ResponseAnalyser.{h,cpp}` | Offline response measurement for the snapshot utility. |
 | `tests/` | Circuit, processor, measurement and snapshot programs. |
 | `tools/ssl_eq_ac.cpp` | Source for the `classic_channel_eq_ac` calculation target. |
-| `docs/research/` | Maintained circuit research and approximation notes. |
 | `Resources/fonts/` | Embedded Inter and JetBrains Mono fonts with SIL Open Font License notices. |
 
 See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for JUCE, font and SDK notices.
